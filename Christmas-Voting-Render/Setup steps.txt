@@ -1,0 +1,35 @@
+CHRISTMAS BEST DRESSED VOTING - PUT IT ON RENDER
+
+STEP 1: GITHUB
+1. Unzip this folder.
+2. On github.com make a new repository. Choose PRIVATE.
+3. Click "uploading an existing file" and drag in these 4 files:
+     app.py   index.html   requirements.txt   render.yaml
+   Upload the files themselves, not the folder. Click Commit changes.
+
+STEP 2: RENDER (new site)
+1. On dashboard.render.com click New > Blueprint.
+2. Connect GitHub and choose your repository.
+3. Render asks for ADMIN_PASS. Type the admin password you want.
+4. Click Apply / Deploy and wait until it says Live.
+5. Open christmas-voting and copy the onrender.com link.
+
+STEP 2, OTHER WAY (you already made a web service in Render)
+1. Click New > Postgres. Choose the Free plan and the SAME region as
+   your web service. When it is ready, copy its Internal Database URL.
+2. Open your web service > Environment and add:
+     DATABASE_URL = the Internal Database URL
+     ADMIN_USER   = santhu
+     ADMIN_PASS   = the admin password you want
+3. In Settings set:
+     Build Command:  pip install -r requirements.txt
+     Start Command:  gunicorn app:application --bind 0.0.0.0:$PORT --workers 1 --threads 8
+4. Click Manual Deploy > Deploy latest commit.
+
+GOOD TO KNOW
+- The free site sleeps after 15 minutes without visitors. The next visit
+  takes about one minute to open. Open it yourself just before voting.
+- The free database expires 30 days after you create it. Write down or
+  screenshot the results before then.
+- If the admin page says votes are not being saved safely, DATABASE_URL
+  is missing.

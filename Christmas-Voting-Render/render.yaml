@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: christmas-voting
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:application --bind 0.0.0.0:$PORT --workers 1 --threads 8
+    healthCheckPath: /
+    envVars:
+      - key: ADMIN_USER
+        value: santhu
+      - key: ADMIN_PASS
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: christmas-voting-db
+          property: connectionString
+
+databases:
+  - name: christmas-voting-db
+    plan: free
+    region: singapore
